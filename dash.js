@@ -129,13 +129,22 @@
     const floor = Math.pow(10, digits.length - 1); // same number of digits, so the box does not jump
     if (target <= floor) return;
     const random = () => prefix + full(floor + Math.floor(Math.random() * (target - floor)));
-    const duration = 1100;
+    const duration = 2400;
     node.textContent = random();
     // Plain timers (not animation frames), so the real value always lands even in a background tab.
-    const timer = setInterval(() => { node.textContent = random(); }, 55);
+    const timer = setInterval(() => { node.textContent = random(); }, 95);
     setTimeout(() => { clearInterval(timer); node.textContent = finalText; }, delay + duration);
   }
   let shuffled = false;
+  // The stats sit in the second section, so the shuffle waits until that section is first on screen.
+  function whenShown(run) {
+    const root = document.documentElement;
+    if (!root.classList.contains("swap") || root.classList.contains("swap-at-1") || !window.MutationObserver) return run();
+    const watch = new MutationObserver(() => {
+      if (root.classList.contains("swap-at-1")) { watch.disconnect(); run(); }
+    });
+    watch.observe(root, { attributes: true, attributeFilter: ["class"] });
+  }
 
   function renderTiles() {
     tiles.innerHTML = "";
@@ -149,7 +158,7 @@
         '<span class="tile-label"></span><span class="tile-value"></span><span class="tile-sub"></span>';
       b.children[0].textContent = m.label;
       b.children[1].textContent = m.value;
-      if (!shuffled) shuffleIn(b.children[1], m.value, i * 120);
+      if (!shuffled) whenShown(() => shuffleIn(b.children[1], m.value, i * 220));
       b.children[2].textContent = m.sub || "\u00a0"; // keep tile heights equal
       b.addEventListener("click", () => { current = i; renderTiles(); draw(); });
       tiles.appendChild(b);
