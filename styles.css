@@ -403,6 +403,7 @@ main .section-title {
   font-family: "Instrument Serif", Georgia, serif;
   font-weight: 400;
   font-size: clamp(21px, 3.15vw, 31.5px);
+  font-style: italic;
   line-height: 1.1;
   color: #ebe6da;
   text-shadow: 0 1px 10px rgba(0, 0, 0, 0.28), 0 0 1px rgba(0, 0, 0, 0.25);
@@ -451,5 +452,6 @@ main .more-btn {
   .dash-title { text-align: left; width: min-content; } /* one word per line */
   .stage h1 { text-align: left; font-size: 100px; line-height: 1; }
   .stage .dash-handle { margin-top: 14px; }
-  .tiles, .chart { grid-column: 2; }
+  /* Stats and graph at 80%, pushed to the right so the heading has room */
+  .tiles, .chart { grid-column: 2; zoom: 0.8; width: 80%; justify-self: end; }
 }
