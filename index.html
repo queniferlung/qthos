@@ -8,13 +8,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261128203829">
+  <link rel="stylesheet" href="styles.css?v=20261128205007">
 </head>
 <body>
 
   <video class="page-video" id="stage-video" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1">
-    <source src="media/feature-10-small.mp4" type="video/mp4" media="(max-width: 860px)">
-    <source src="media/feature-10.mp4" type="video/mp4">
+    <source src="media/feature-10.mp4" type="video/mp4" media="(min-width: 861px)">
   </video>
   <div class="stage">
   <header class="hero">
@@ -174,9 +173,9 @@
     </div>
   </section>
 
-  <script src="swap.js?v=20261128203829" defer></script>
-  <script src="carousel.js?v=20261128203829" defer></script>
-  <script src="dash.js?v=20261128203829" defer></script>
+  <script src="swap.js?v=20261128205007" defer></script>
+  <script src="carousel.js?v=20261128205007" defer></script>
+  <script src="dash.js?v=20261128205007" defer></script>
   <script>
     // The clip's last half-second is black, so restart it just before that.
     (function () {
@@ -191,6 +190,8 @@
     // Try again now, and failing that on the visitor's first click, tap or key press.
     (function () {
       var v = document.getElementById("stage-video");
+      // Phones get a still colour gradient instead of the clip (see styles), so there is nothing to play
+      if (window.matchMedia("(max-width: 860px)").matches) return;
       v.muted = true;
       // Phones in Low Power Mode refuse to play video at all. There, show the same
       // footage as a sequence of still frames, which the phone does not block.

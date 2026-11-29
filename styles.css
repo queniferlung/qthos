@@ -985,3 +985,26 @@ html.swap .stage { position: relative; top: 0 !important; height: 100vh; height:
 .formula-link { display: block; }
 .formula-link .formula-img { transition: transform 0.25s ease; }
 .formula-link:hover .formula-img, .formula-link:focus-visible .formula-img { transform: translateY(-4px); }
+
+/* Section 4 on a laptop: the row sits lower under the heading (the heading stays put) */
+@media (min-width: 861px) {
+  .formula { margin-top: 128px; }
+}
+
+/* Phones: no background clip. A smooth gradient of the clip's own colours instead: dusk blue, pale haze, peach, warm brown. */
+@media (max-width: 860px) {
+  .page-video, .page-frames { display: none !important; }
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100lvh; /* covers the area behind the browser's bars too */
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(to bottom, #657186 0%, #7d8693 14%, #91969a 26%, #b7a489 40%, #bb8e6c 52%, #946a4a 66%, #7f5333 82%, #71482d 100%);
+  }
+  html { background: #8a6a52; }
+}
