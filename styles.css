@@ -445,7 +445,7 @@ main .more-btn {
   .dash {
     display: grid;
     grid-template-columns: max-content minmax(0, 1fr);
-    column-gap: 64px;
+    column-gap: 54px;
     align-items: center;
   }
   .stage .dash-head { display: block; grid-column: 1; grid-row: 1 / span 2; margin-bottom: 0; }
