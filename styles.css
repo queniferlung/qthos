@@ -975,3 +975,8 @@ html.swap .stage { position: relative; top: 0 !important; height: 100vh; height:
   .flow, .formula { transform-origin: 0 0; }
   .flow-loop-label, .formula-loop-label { white-space: nowrap; }
 }
+
+/* Phone, section 4: the steps sit lower under the heading (the heading stays put) */
+@media (max-width: 860px) {
+  .formula { margin-top: 62px; }
+}

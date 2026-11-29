@@ -129,14 +129,18 @@
     const floor = Math.pow(10, digits.length - 1); // same number of digits, so the box does not jump
     if (target <= floor) return;
     const random = () => prefix + full(floor + Math.floor(Math.random() * (target - floor)));
-    const duration = 2400;
+    const duration = 1600;
     node.textContent = random();
     // Plain timers (not animation frames), so the real value always lands even in a background tab.
-    const timer = setInterval(() => { node.textContent = random(); }, 95);
+    const timer = setInterval(() => { node.textContent = random(); }, 55);
     setTimeout(() => { clearInterval(timer); node.textContent = finalText; }, delay + duration);
   }
   let shuffled = false;
   // The stats sit in the second section, so the shuffle waits until that section is first on screen.
+  function isShown() {
+    const c = document.documentElement.classList;
+    return !c.contains("swap") || c.contains("swap-at-1");
+  }
   function whenShown(run) {
     const root = document.documentElement;
     if (!root.classList.contains("swap") || root.classList.contains("swap-at-1") || !window.MutationObserver) return run();
@@ -158,7 +162,7 @@
         '<span class="tile-label"></span><span class="tile-value"></span><span class="tile-sub"></span>';
       b.children[0].textContent = m.label;
       b.children[1].textContent = m.value;
-      if (!shuffled) whenShown(() => shuffleIn(b.children[1], m.value, i * 220));
+      if (!shuffled) whenShown(() => shuffleIn(b.children[1], m.value, i * 120));
       b.children[2].textContent = m.sub || "\u00a0"; // keep tile heights equal
       b.addEventListener("click", () => { current = i; renderTiles(); draw(); });
       tiles.appendChild(b);
@@ -218,12 +222,12 @@
       : [];
 
     // The first time a graph is shown, its line draws in from left to right. After that it is static.
-    if (!revealed.has(current)) {
+    if (!revealed.has(current) && isShown()) { // the draw-in waits until the section is on screen
       revealed.add(current);
       const still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (!still && line.getTotalLength) {
         const length = line.getTotalLength();
-        const duration = 1300;
+        const duration = 1600;
         line.style.strokeDasharray = length;
         line.style.strokeDashoffset = length;
         dots.forEach((d) => { d.style.opacity = 0; });
@@ -277,6 +281,7 @@
       if (asked >= 1 && asked <= metrics.length) current = asked - 1;
       renderTiles();
       draw();
+      if (!isShown()) whenShown(draw); // play the line's draw-in when the section first appears
       let timer;
       window.addEventListener("resize", () => { clearTimeout(timer); timer = setTimeout(draw, 120); });
     })
