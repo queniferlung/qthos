@@ -69,9 +69,12 @@
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     var t = e.target, tag = t && t.tagName;
     if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
-    var dir = e.key === "ArrowDown" || e.key === "PageDown" || (e.key === " " && !e.shiftKey) ? 1
-            : e.key === "ArrowUp" || e.key === "PageUp" || (e.key === " " && e.shiftKey) ? -1 : 0;
+    var k = e.key;
+    var dir = k === "ArrowDown" || k === "ArrowRight" || k === "PageDown" || (k === " " && !e.shiftKey) ? 1
+            : k === "ArrowUp" || k === "ArrowLeft" || k === "PageUp" || (k === " " && e.shiftKey) ? -1 : 0;
     if (!dir) return;
+    // left/right turn the reels instead while a reel has keyboard focus
+    if ((k === "ArrowLeft" || k === "ArrowRight") && t && t.closest && t.closest(".gallery")) return;
     if (e.key === " " && (tag === "BUTTON" || tag === "A")) return;
     e.preventDefault();
     go(dir);

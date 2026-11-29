@@ -980,3 +980,8 @@ html.swap .stage { position: relative; top: 0 !important; height: 100vh; height:
 @media (max-width: 860px) {
   .formula { margin-top: 62px; }
 }
+
+/* The Hook picture is a link */
+.formula-link { display: block; }
+.formula-link .formula-img { transition: transform 0.25s ease; }
+.formula-link:hover .formula-img, .formula-link:focus-visible .formula-img { transform: translateY(-4px); }
