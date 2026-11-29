@@ -77,5 +77,23 @@
     go(dir);
   });
 
+  // Phones: the page cannot scroll, so each section's content is scaled down, if needed, to fit the screen.
+  var blocks = [].slice.call(document.querySelectorAll(".perf, .flow, .formula"));
+  function fit() {
+    var phone = window.innerWidth <= 860, vh = window.innerHeight;
+    blocks.forEach(function (b) {
+      b.style.scale = "";
+      if (!phone) return;
+      var top = b.getBoundingClientRect().top, need = b.offsetHeight, room = vh - 16 - top;
+      if (need > 0 && room > 0 && need > room) b.style.scale = Math.max(0.5, room / need).toFixed(3);
+    });
+  }
+  window.addEventListener("resize", fit);
+  window.addEventListener("load", fit);
+  if (window.ResizeObserver) { var ro = new ResizeObserver(fit); blocks.forEach(function (b) { ro.observe(b); }); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  setTimeout(fit, 1200);
+  fit();
+
   set(0);
 })();

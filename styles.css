@@ -967,3 +967,11 @@ html.swap .stage { position: relative; top: 0 !important; height: 100vh; height:
 
 /* The speaker has no glow of its own colour: a plain soft shadow instead of the star's yellow one */
 .formula-item-icon img[src*="cta-speaker"], .formula-item-icon img[src*="context-frame"] { filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.3)); }
+
+/* Phones: sections start a little higher, and their content scales from the top (swap.js sets the scale) so it always fits */
+@media (max-width: 860px) {
+  html.swap main, html.swap .third { padding-top: 64px; }
+  .perf { transform-origin: 50% 0; }
+  .flow, .formula { transform-origin: 0 0; }
+  .flow-loop-label, .formula-loop-label { white-space: nowrap; }
+}
