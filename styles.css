@@ -452,6 +452,6 @@ main .more-btn {
   .dash-title { text-align: left; width: min-content; } /* one word per line */
   .stage h1 { text-align: left; font-size: 100px; line-height: 1; }
   .stage .dash-handle { margin-top: 14px; }
-  /* Stats and graph at 80%, pushed to the right so the heading has room */
-  .tiles, .chart { grid-column: 2; zoom: 0.8; width: 80%; justify-self: end; }
+  /* Stats and graph at 88%, pushed to the right so the heading has room */
+  .tiles, .chart { grid-column: 2; zoom: 0.88; width: 88%; justify-self: end; }
 }
