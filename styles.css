@@ -675,7 +675,7 @@ html.swap main .section-title { margin-bottom: 40px; }
     offset-path: path("M 752 4 C 752 130, 10 130, 10 16"); offset-rotate: auto; offset-distance: 100%;
   }
   .flow-loop-label {
-    display: block; position: absolute; left: 339px; top: calc(100% + 16px + 112px); width: 762px; margin: 0;
+    display: block; position: absolute; left: 339px; top: calc(100% + 16px + 132px); width: 762px; margin: 0;
     text-align: center; font-size: 20px; font-weight: 600;
     text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45), 0 0 1px rgba(0, 0, 0, 0.3);
   }
@@ -845,3 +845,92 @@ html.seen-2 .flow { transition: none !important; }
 @media (min-width: 861px) and (prefers-reduced-motion: reduce) {
   html.swap-at-3 .formula, html.swap-at-3 .formula-loop path, html.swap-at-3 .formula-loop-head, html.swap-at-3 .formula-loop-label { transition-duration: 0.01s; transition-delay: 0s; }
 }
+
+/* Phone, section 1: smaller reels, so the carousel and its captions fit on one screen under the heading */
+@media (max-width: 860px) {
+  .stage .gallery.carousel-on { --cw: clamp(120px, 40vw, 190px); padding-top: 18px; }
+  .stage .card .views { font-size: 19px; margin-top: 12px; }
+  .stage .card h3, .stage .gallery.carousel-on .card h3 { font-size: 13px; }
+}
+
+/* Phone, section 3: the workflow runs top to bottom, with small icons and arrows pointing down */
+@media (max-width: 860px) {
+  .flow { flex-direction: column; flex-wrap: nowrap; align-items: center; row-gap: 0; margin: 18px 0 0; }
+  .flow-step { width: auto; }
+  .flow-icon { height: 48px; }
+  .flow-icon-app { height: 44px; padding: 0; }
+  .flow-icon.flow-pair { width: 50px; height: 50px; margin: 0 auto; }
+  .flow-label, .flow-pair + .flow-label { margin-top: 3px; font-size: 13px; }
+  .flow-arrow { top: 0; width: 22px; height: 16px; margin: 8px auto; transform: rotate(90deg); }
+  .flow-arrow::before { right: 8px; }
+}
+
+/* ---- Phone layouts for sections 3 and 4: one column on the left, running top to bottom, with the loop-back
+   arrow curving up the right-hand side. Rows have fixed heights so the curve can be placed exactly. ---- */
+.flow-loop .loop-m, .formula-loop .loop-m { display: none; }
+@media (max-width: 860px) {
+  /* section 3 column: five 72px steps with 32px arrow rows between them */
+  .flow { align-items: flex-start; margin: 18px 0 0 6vw; }
+  .flow-step { width: 130px; height: 72px; }
+  .flow-arrow { margin: 8px 0 8px 54px; }
+
+  /* section 4 column: picture 152 | arrow 32 | Context 28 | arrow | star 92 | arrow | CTA 28 */
+  .formula { align-items: flex-start; gap: 0; margin: 20px 0 0 6vw; position: relative; }
+  .formula-item, .formula-word { width: 150px; }
+  .formula-item { height: 152px; }
+  .formula-item-icon { height: 92px; }
+  .formula-item .formula-img { height: 120px; max-height: none; width: auto; margin: 0 auto; }
+  .formula-item-icon img { height: 60px; }
+  .formula-label { margin-top: 10px; font-size: 14px; line-height: 1.4; }
+  .formula-word { height: 28px; line-height: 28px; font-size: 17px; }
+  .formula-arrow {
+    display: block; position: relative; width: 22px; height: 16px; margin: 8px 0 8px 64px; color: #f1ebdc;
+    transform: rotate(90deg); filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.35));
+  }
+  .formula-arrow::before { content: ""; position: absolute; left: 0; right: 8px; top: 6.5px; height: 3px; border-radius: 2px; background: currentColor; }
+  .formula-arrow::after { content: ""; position: absolute; right: 0; top: 0; width: 14px; height: 16px; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+
+  /* loop-back arrows up the right side */
+  .flow-loop .loop-d, .formula-loop .loop-d { display: none; }
+  .flow-loop .loop-m, .formula-loop .loop-m { display: block; overflow: visible; }
+  .flow-loop, .formula-loop { display: block; position: absolute; color: #f1ebdc; filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.35)); pointer-events: none; }
+  .flow-loop path, .formula-loop path { fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+  .flow-loop-head, .formula-loop-head {
+    position: absolute; left: 0; top: 0; width: 12px; height: 14px; background: currentColor;
+    clip-path: polygon(0 0, 100% 50%, 0 100%); offset-rotate: auto; offset-distance: 100%;
+  }
+  .flow-loop-label, .formula-loop-label {
+    display: block; position: absolute; margin: 0; color: #f1ebdc; font-size: 12.5px; font-weight: 600; line-height: 1.3;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45), 0 0 1px rgba(0, 0, 0, 0.3);
+  }
+  .flow-loop-label span, .formula-loop-label span { display: block; }
+  /* section 3: from beside the Post icon (row 5) up to beside the Scripting icon (row 2) */
+  .flow-loop { left: 105px; top: 128px; width: 100px; height: 312px; }
+  .flow-loop .loop-m { width: 100px; height: 312px; }
+  .flow-loop-head { offset-path: path("M 0 312 C 110 312, 110 0, 14 0"); }
+  .flow-loop-label { left: 197px; top: 267px; }
+  /* section 4: from beside CTA up to beside the picture */
+  .formula-loop { left: 110px; top: 60px; width: 120px; height: 322px; }
+  .formula-loop .loop-m { width: 120px; height: 322px; }
+  .formula-loop-head { offset-path: path("M 0 322 C 130 322, 130 0, 52 0"); }
+  .formula-loop-label { left: 220px; top: 204px; }
+
+  /* same play-once animation as on a laptop */
+  html.swap .flow-loop path, html.swap .formula-loop path { stroke-dashoffset: 1; }
+  html.swap .flow-loop-head, html.swap .formula-loop-head { offset-distance: 0%; opacity: 0; }
+  html.swap .flow-loop-label, html.swap .formula-loop-label { opacity: 0; }
+  html.swap-at-2 .flow-loop path { stroke-dashoffset: 0; transition: stroke-dashoffset 0.65s cubic-bezier(0.5, 0, 0.2, 1) 3.8s; }
+  html.swap-at-2 .flow-loop-head { offset-distance: 100%; opacity: 1; transition: offset-distance 0.65s cubic-bezier(0.5, 0, 0.2, 1) 3.8s, opacity 0.05s linear 3.8s; }
+  html.swap-at-2 .flow-loop-label { opacity: 1; transition: opacity 0.4s ease 4.15s; }
+  html.swap-at-3 .formula-loop path { stroke-dashoffset: 0; transition: stroke-dashoffset 0.65s cubic-bezier(0.5, 0, 0.2, 1) 2.95s; }
+  html.swap-at-3 .formula-loop-head { offset-distance: 100%; opacity: 1; transition: offset-distance 0.65s cubic-bezier(0.5, 0, 0.2, 1) 2.95s, opacity 0.05s linear 2.95s; }
+  html.swap-at-3 .formula-loop-label { opacity: 1; transition: opacity 0.4s ease 3.3s; }
+  .swap .formula-loop path, .swap .formula-loop-head, .swap .formula-loop-label { transition: all 0s linear 0.5s; }
+  html.seen-3 .formula-loop path { stroke-dashoffset: 0 !important; transition: none !important; }
+  html.seen-3 .formula-loop-head { offset-distance: 100% !important; opacity: 1 !important; transition: none !important; }
+  html.seen-3 .formula-loop-label { opacity: 1 !important; transition: none !important; }
+}
+
+/* Scroll marker: bigger and brighter */
+.swap-dot { right: 10px; width: 5px; height: 88px; margin-top: -44px; border-radius: 3px; background: rgba(42, 32, 24, 0.3); box-shadow: 0 0 5px rgba(255, 255, 255, 0.15); }
+.swap-dot span { width: 5px; height: 26px; border-radius: 3px; background: #2a2018; box-shadow: 0 0 5px rgba(255, 255, 255, 0.25); }

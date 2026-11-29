@@ -15,7 +15,7 @@
   document.body.appendChild(dot);
 
   var STEP = 120;      // scroll distance between one section and the next
-  var NUDGE = 16;      // how far a scroll has to go before the swap happens
+  var NUDGE = 2;       // how far a scroll has to go before the swap happens: the lightest touch
   var LAST = panels.length;
   var pinAt = 0, last = window.scrollY, state = -1, locked = false, lockedAt = 0, quiet = 0;
 
@@ -34,7 +34,7 @@
     if (state >= 0 && state !== k) root.classList.add("seen-" + state);
     state = k;
     for (var i = 0; i <= LAST; i++) root.classList.toggle("swap-at-" + i, i === k);
-    dot.firstChild.style.transform = "translateY(" + (LAST ? (k / LAST) * 38 : 0) + "px)";
+    dot.firstChild.style.transform = "translateY(" + (LAST ? (k / LAST) * 62 : 0) + "px)";
     if (glide) {
       locked = true; lockedAt = Date.now();
       window.scrollTo({ top: at(k), behavior: "smooth" });
