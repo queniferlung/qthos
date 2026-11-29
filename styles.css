@@ -412,6 +412,9 @@ main .section-title { font-size: 74px; } /* 63px on screen after the section's 0
   main .section-title { font-size: clamp(42px, 6.3vw, 63px); }
 }
 
+.stage .dash-handle a { color: inherit; text-decoration: none; }
+.stage .dash-handle a:hover { text-decoration: underline; text-underline-offset: 0.15em; }
+
 /* Still-frame version of the background, used on phones that block video */
 .page-frames {
   position: fixed;
