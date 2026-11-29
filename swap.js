@@ -1,4 +1,5 @@
-// Test: one section shows at a time; one small scroll swaps to the next (and back).
+// One section shows at a time. The lightest scroll, swipe or arrow key moves to the next one (and back).
+// The page itself never scrolls: input is read directly, so a touch is enough.
 // To undo, remove this script's tag from index.html (the styles only apply once it has run).
 (function () {
   var root = document.documentElement;
@@ -7,53 +8,74 @@
   if (!stage || !panels.length) return;
   root.classList.add("swap");
 
-  // a small marker at the right edge stands in for the browser's scroll bar
+  // a small marker at the right edge shows which section you are on
   var dot = document.createElement("div");
   dot.className = "swap-dot";
   dot.setAttribute("aria-hidden", "true");
   dot.appendChild(document.createElement("span"));
   document.body.appendChild(dot);
 
-  var STEP = 120;      // scroll distance between one section and the next
-  var NUDGE = 2;       // how far a scroll has to go before the swap happens: the lightest touch
   var LAST = panels.length;
-  var pinAt = 0, last = window.scrollY, state = -1, locked = false, lockedAt = 0, quiet = 0;
+  var HOLD = 420;       // shortest time between two swaps, so one gesture moves one section
+  var state = -1, lastSwap = 0;
 
-  function at(k) { return pinAt + k * STEP; }
-
-  function measure() {
-    // if the top section is taller than the screen, let it scroll until its bottom shows, then hold it
-    pinAt = Math.max(0, stage.offsetHeight - window.innerHeight);
-    stage.style.top = -pinAt + "px";
-    // the page is exactly long enough for one small scroll per section
-    document.body.style.height = stage.offsetHeight + LAST * STEP + "px";
-    if (state < 0) set(Math.max(0, Math.min(LAST, Math.round((window.scrollY - pinAt) / STEP))), false);
-  }
-  function set(k, glide) {
+  function set(k) {
     // once a section has been left, it is marked as seen, so its intro animation does not play again
     if (state >= 0 && state !== k) root.classList.add("seen-" + state);
     state = k;
     for (var i = 0; i <= LAST; i++) root.classList.toggle("swap-at-" + i, i === k);
     dot.firstChild.style.transform = "translateY(" + (LAST ? (k / LAST) * 62 : 0) + "px)";
-    if (glide) {
-      locked = true; lockedAt = Date.now();
-      window.scrollTo({ top: at(k), behavior: "smooth" });
-    }
   }
-  window.addEventListener("scroll", function () {
-    var y = window.scrollY, down = y > last, up = y < last;
-    last = y;
-    // one swap per scroll gesture: wait until the scrolling has gone quiet before allowing another
-    clearTimeout(quiet);
-    quiet = setTimeout(function () {
-      locked = false;
-      if (state > 0 && Math.abs(window.scrollY - at(state)) > 2) window.scrollTo({ top: at(state), behavior: "smooth" });
-    }, Math.max(140, 500 - (Date.now() - lockedAt)));
-    if (locked) return;
-    if (down && state < LAST && y > at(state) + NUDGE) set(state + 1, true);
-    else if (up && state > 0 && y < at(state) - NUDGE) set(state - 1, true);
+  function go(dir) {
+    var k = state + dir;
+    if (k < 0 || k > LAST) return false;
+    lastSwap = Date.now();
+    set(k);
+    return true;
+  }
+
+  // Mouse wheel and trackpad. A trackpad keeps sending fading "momentum" events after the fingers lift;
+  // those must not count as a second scroll, but a fresh push (events getting stronger again) does.
+  var lastAbs = 0, lastWheel = 0, armed = true;
+  window.addEventListener("wheel", function (e) {
+    if (e.ctrlKey) return;                                      // pinch-zoom
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;        // sideways: that is the carousel's
+    e.preventDefault();
+    var now = Date.now(), abs = Math.abs(e.deltaY);
+    if (!abs) return;
+    var quiet = now - lastWheel > 140;                          // a pause: a new gesture
+    var stronger = abs > lastAbs + 3 && now - lastSwap > HOLD;  // or a fresh push during the fade-out
+    if (quiet || stronger) armed = true;
+    lastAbs = abs; lastWheel = now;
+    if (armed && now - lastSwap > HOLD && go(e.deltaY > 0 ? 1 : -1)) armed = false;
+  }, { passive: false });
+
+  // Touch: a few pixels of vertical movement is enough; one swap per touch
+  var ty = 0, tx = 0, used = false;
+  window.addEventListener("touchstart", function (e) {
+    if (e.touches.length !== 1) { used = true; return; }
+    ty = e.touches[0].clientY; tx = e.touches[0].clientX; used = false;
   }, { passive: true });
-  window.addEventListener("resize", measure);
-  window.addEventListener("load", measure);
-  measure();
+  window.addEventListener("touchmove", function (e) {
+    if (used || e.touches.length !== 1) return;
+    var dy = e.touches[0].clientY - ty, dx = e.touches[0].clientX - tx;
+    if (Math.abs(dy) < 5 || Math.abs(dy) <= Math.abs(dx)) return;
+    used = true;
+    if (Date.now() - lastSwap > HOLD) go(dy < 0 ? 1 : -1);
+  }, { passive: true });
+
+  // Keyboard
+  window.addEventListener("keydown", function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var t = e.target, tag = t && t.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    var dir = e.key === "ArrowDown" || e.key === "PageDown" || (e.key === " " && !e.shiftKey) ? 1
+            : e.key === "ArrowUp" || e.key === "PageUp" || (e.key === " " && e.shiftKey) ? -1 : 0;
+    if (!dir) return;
+    if (e.key === " " && (tag === "BUTTON" || tag === "A")) return;
+    e.preventDefault();
+    go(dir);
+  });
+
+  set(0);
 })();

@@ -934,3 +934,8 @@ html.seen-2 .flow { transition: none !important; }
 /* Scroll marker: bigger and brighter */
 .swap-dot { right: 10px; width: 5px; height: 88px; margin-top: -44px; border-radius: 3px; background: rgba(42, 32, 24, 0.3); box-shadow: 0 0 5px rgba(255, 255, 255, 0.15); }
 .swap-dot span { width: 5px; height: 26px; border-radius: 3px; background: #2a2018; box-shadow: 0 0 5px rgba(255, 255, 255, 0.25); }
+
+/* The page itself does not scroll: swap.js reads the wheel, touch and keys directly and switches sections */
+html.swap, html.swap body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+html.swap body { touch-action: pinch-zoom; }
+html.swap .stage { position: relative; top: 0 !important; height: 100vh; height: 100svh; }
