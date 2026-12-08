@@ -40,12 +40,18 @@
 
   // Mouse wheel and trackpad. A trackpad keeps sending fading "momentum" events after the fingers lift;
   // those must not count as a second scroll, but a fresh push (events getting stronger again) does.
-  var lastAbs = 0, lastWheel = 0, armed = true;
+  var lastAbs = 0, lastWheel = 0, armed = true, lastSide = 0;
   window.addEventListener("wheel", function (e) {
     if (e.ctrlKey) return;                                      // pinch-zoom
+    var now = Date.now(), abs = Math.abs(e.deltaY);
+    // Over the tweets row, a sideways scroll is never a section change: a trackpad swipe always drifts a little
+    // up or down, so anything that is not clearly vertical, and anything right after a sideways scroll, is ignored.
+    if (e.target && e.target.closest && e.target.closest(".tweet-row")) {
+      if (Math.abs(e.deltaX) * 2 > abs) { lastSide = now; armed = false; lastAbs = abs; lastWheel = now; return; }
+      if (now - lastSide < 900) { e.preventDefault(); lastAbs = abs; lastWheel = now; return; }
+    }
     if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;        // sideways: that is the carousel's
     e.preventDefault();
-    var now = Date.now(), abs = Math.abs(e.deltaY);
     if (!abs) return;
     var quiet = now - lastWheel > 140;                          // a pause: a new gesture
     var stronger = abs > lastAbs + 3 && now - lastSwap > HOLD;  // or a fresh push during the fade-out
@@ -64,6 +70,11 @@
     if (used || e.touches.length !== 1) return;
     var dy = e.touches[0].clientY - ty, dx = e.touches[0].clientX - tx;
     if (Math.abs(dy) < 5 || Math.abs(dy) <= Math.abs(dx)) return;
+    // on the tweets row a swipe has to be clearly up or down; a sideways swipe scrolls the tweets
+    if (e.target && e.target.closest && e.target.closest(".tweet-row")) {
+      if (Math.abs(dx) > 12) { used = true; return; }
+      if (Math.abs(dy) < 28) return;
+    }
     used = true;
     if (Date.now() - lastSwap > HOLD) go(dy < 0 ? 1 : -1);
   }, { passive: true });

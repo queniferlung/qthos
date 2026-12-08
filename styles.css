@@ -1046,3 +1046,17 @@ html.swap-at-t .third.tweets { opacity: 1; pointer-events: auto; transition: opa
   .tweet { border-radius: 12px; }
   .tweet-nav { display: none; }
 }
+
+/* Tweets: the picture ends at the date; impressions and likes sit under it on the same white card */
+.tweet { background: #fff; color: #0f1419; text-decoration: none; }
+.tweet img { height: calc(var(--th) - 46px); }
+.tweet-stats {
+  display: flex; flex-wrap: wrap; gap: 2px 18px; width: 0; min-width: 100%; height: 46px; margin: 0; padding: 0 16px;
+  align-items: center; align-content: center; border-top: 1px solid #cfd9de;
+  font-size: 15px; line-height: 1.2; color: #536471; white-space: nowrap;
+}
+.tweet-stats b { color: #0f1419; font-weight: 700; }
+@media (max-width: 860px) {
+  .tweet img { height: calc(var(--th) - 40px); }
+  .tweet-stats { height: 40px; padding: 0 10px; gap: 0 10px; font-size: 11.5px; }
+}
