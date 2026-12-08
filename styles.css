@@ -1083,3 +1083,10 @@ main .card h3, main .gallery.carousel-on .card h3 { font-size: 14px; }
   main .card h3, main .gallery.carousel-on .card h3 { font-size: 10.5px; margin-top: 3px; }
   html.swap main .section-title { margin-bottom: 16px; }
 }
+
+/* Instagram Growth Metrics on a laptop: the carousel and graph sit lower under the heading */
+@media (min-width: 861px) {
+  .metrics { margin-top: 70px; }
+  html.swap .perf { width: min(100%, 940px, calc((100vh / var(--z) - 360px) / 0.74)); }
+  main .gallery.carousel-on { --cw: min(220px, 30cqw, calc((100vh / var(--z, 1) - 490px) * 0.4)); }
+}
