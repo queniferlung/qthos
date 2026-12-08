@@ -1060,3 +1060,26 @@ html.swap-at-t .third.tweets { opacity: 1; pointer-events: auto; transition: opa
   .tweet img { height: calc(var(--th) - 40px); }
   .tweet-stats { height: 40px; padding: 0 10px; gap: 0 10px; font-size: 11.5px; }
 }
+
+/* Instagram Growth Metrics: the reels carousel on the left, the stats and graph on the right.
+   (The carousel used to sit on the cover page beside the heading.) */
+.metrics-reels { container-type: inline-size; min-width: 0; overflow-x: clip; }
+main .gallery.carousel-on { --cw: min(200px, 30cqw); }
+main .card .views { font-size: 22px; margin-top: 12px; }
+main .card h3, main .gallery.carousel-on .card h3 { font-size: 14px; }
+@media (min-width: 861px) {
+  main { width: min(1500px, calc(100% - 48px)); }
+  .metrics { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); column-gap: 48px; align-items: center; }
+  .metrics-reels {
+    -webkit-mask: linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%);
+    mask: linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%);
+  }
+  main .gallery.carousel-on { --cw: min(220px, 30cqw, calc((100vh / var(--z, 1) - 420px) * 0.4)); }
+}
+@media (max-width: 860px) {
+  .metrics-reels { margin: 0 -14px 6px; }
+  main .gallery.carousel-on { --cw: clamp(78px, 23vw, 112px); padding: 6px 0 12px; }
+  main .card .views { font-size: 15px; margin-top: 8px; }
+  main .card h3, main .gallery.carousel-on .card h3 { font-size: 10.5px; margin-top: 3px; }
+  html.swap main .section-title { margin-bottom: 16px; }
+}
