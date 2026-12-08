@@ -1090,3 +1090,14 @@ main .card h3, main .gallery.carousel-on .card h3 { font-size: 14px; }
   html.swap .perf { width: min(100%, 940px, calc((100vh / var(--z) - 360px) / 0.74)); }
   main .gallery.carousel-on { --cw: min(220px, 30cqw, calc((100vh / var(--z, 1) - 490px) * 0.4)); }
 }
+
+/* Instagram Growth Metrics: bigger reels. The carousel's column is the wider one on a laptop. */
+@media (min-width: 861px) {
+  .metrics { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); }
+  main .gallery.carousel-on { --cw: min(270px, 34cqw, calc((100vh / var(--z, 1) - 440px) * 0.52)); }
+  main .card .views { font-size: 25px; }
+  main .card h3, main .gallery.carousel-on .card h3 { font-size: 15.5px; }
+}
+@media (max-width: 860px) {
+  main .gallery.carousel-on { --cw: clamp(90px, 27vw, 130px); }
+}
