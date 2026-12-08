@@ -1008,3 +1008,41 @@ html.swap .stage { position: relative; top: 0 !important; height: 100vh; height:
   }
   html { background: #8a6a52; }
 }
+
+/* Best Tweets: the section after the first. A row of tweet pictures that scrolls sideways; each links to its tweet. */
+html.swap .third.tweets { opacity: 0; pointer-events: none; transition: opacity 0.45s ease; }
+html.swap-at-t .third.tweets { opacity: 1; pointer-events: auto; transition: opacity 0.55s ease 0.3s; }
+.tweet-wrap { position: relative; margin-top: 56px; }
+.tweet-row {
+  --th: min(520px, calc(100vh / var(--z, 1) - 330px));
+  display: flex; align-items: flex-start; gap: 22px;
+  margin: 0; padding: 10px 4px 24px; list-style: none;
+  overflow-x: auto; overflow-y: hidden;
+  scroll-snap-type: x proximity; overscroll-behavior-x: contain; touch-action: pan-x;
+  scrollbar-width: none;
+}
+.tweet-row::-webkit-scrollbar { display: none; }
+.tweet-row > li { flex: 0 0 auto; scroll-snap-align: start; }
+.tweet { display: block; border-radius: 18px; overflow: hidden; box-shadow: 0 6px 22px rgba(0, 0, 0, 0.28); transition: transform 0.25s ease; }
+.tweet:hover, .tweet:focus-visible { transform: translateY(-4px); }
+.tweet img { display: block; height: var(--th); width: auto; }
+.tweet-nav {
+  position: absolute; top: calc(10px + var(--nav-h, 260px) - 22px); z-index: 2;
+  width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%;
+  background: #ebe6da; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35); cursor: pointer;
+}
+.tweet-wrap { --nav-h: calc(min(520px, calc(100vh / var(--z, 1) - 330px)) / 2); }
+.tweet-prev { left: -22px; }
+.tweet-next { right: -22px; }
+.tweet-nav::before {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 10px;
+  border-top: 2.5px solid #2a2018; border-right: 2.5px solid #2a2018;
+  transform: translate(-70%, -50%) rotate(45deg);
+}
+.tweet-prev::before { transform: translate(-30%, -50%) rotate(-135deg); }
+@media (max-width: 860px) {
+  .tweet-wrap { margin-top: 34px; margin-left: -14px; margin-right: -14px; }
+  .tweet-row { --th: min(440px, calc(100svh - 220px), 82vw); gap: 12px; padding: 6px 14px 20px; }
+  .tweet { border-radius: 12px; }
+  .tweet-nav { display: none; }
+}

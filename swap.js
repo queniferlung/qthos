@@ -15,15 +15,19 @@
   dot.appendChild(document.createElement("span"));
   document.body.appendChild(dot);
 
+  // Each section has a key used in its class names (swap-at-KEY, seen-KEY). A section can name its own with
+  // data-swap; the rest are numbered 1, 2, 3 in page order, so adding a named section does not renumber them.
+  var keys = ["0"], n = 1;
+  panels.forEach(function (p) { keys.push(p.getAttribute("data-swap") || String(n++)); });
   var LAST = panels.length;
   var HOLD = 420;       // shortest time between two swaps, so one gesture moves one section
   var state = -1, lastSwap = 0;
 
   function set(k) {
     // once a section has been left, it is marked as seen, so its intro animation does not play again
-    if (state >= 0 && state !== k) root.classList.add("seen-" + state);
+    if (state >= 0 && state !== k) root.classList.add("seen-" + keys[state]);
     state = k;
-    for (var i = 0; i <= LAST; i++) root.classList.toggle("swap-at-" + i, i === k);
+    for (var i = 0; i <= LAST; i++) root.classList.toggle("swap-at-" + keys[i], i === k);
     dot.firstChild.style.transform = "translateY(" + (LAST ? (k / LAST) * 62 : 0) + "px)";
   }
   function go(dir) {
