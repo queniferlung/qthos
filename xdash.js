@@ -13,15 +13,18 @@
   const total = (k) => MONTHS.reduce((t, m) => t + m[k], 0);
   const full = (n) => Math.round(n).toLocaleString("en-US");
   const short = (n) => (n >= 1e6 ? (n / 1e6).toFixed(2).replace(/\.?0+$/, "") + "M" : full(n));
+  // the monthly average counts the four full months only (December is a part month)
+  const fullMonths = MONTHS.slice(0, 4);
+  const avg = fullMonths.reduce((t, m) => t + m.impressions, 0) / fullMonths.length;
   [
-    ["Impressions", short(total("impressions"))],
-    ["Likes", full(total("likes"))],
-    ["Bookmarks", full(total("bookmarks"))],
-    ["Posts + replies", full(total("posts") + total("replies"))],
-  ].forEach(([label, value]) => {
+    ["Impressions", short(total("impressions")), "since Aug"],
+    ["Likes", full(total("likes")), "since Aug"],
+    ["Average monthly impressions", full(avg), "Aug to Nov"],
+  ].forEach(([label, value, sub]) => {
     const d = document.createElement("div");
     d.className = "tile";
-    d.innerHTML = '<span class="tile-label"></span><span class="tile-value"></span><span class="tile-sub">since Aug</span>';
+    d.innerHTML = '<span class="tile-label"></span><span class="tile-value"></span><span class="tile-sub"></span>';
+    d.children[2].textContent = sub;
     d.children[0].textContent = label;
     d.children[1].textContent = value;
     tiles.appendChild(d);
