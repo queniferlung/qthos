@@ -1274,3 +1274,5 @@ html.swap-at-l .third.tweets.linkedin { opacity: 1; pointer-events: auto; transi
   .tops .top-x { margin-left: calc(-36 * var(--u)); }
   .tops .top-li { margin-top: calc(-36 * var(--u)); position: relative; z-index: 1; } /* small enough that the X card's numbers stay readable */
 }
+/* Cover page: the three posts sit further left, closer to the heading */
+@media (min-width: 1100px) { .stage .tops-wrap { left: -80px; } }
