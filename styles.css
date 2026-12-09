@@ -1218,3 +1218,23 @@ html.swap-at-l .third.tweets.linkedin { opacity: 1; pointer-events: auto; transi
 .linkedin .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (min-width: 861px) { .linkedin .tiles { width: calc((100% - 44px) / 3 * 2 + 22px); margin: 0 auto; } }
 @media (max-width: 860px) { .linkedin .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Cover page: the top reel, X post and LinkedIn post in a row to the right of the heading (under it on a phone).
+   All three cards are the same height; the reel is 9:16 and the two posts are square, trimmed at the bottom. */
+.tops-wrap { container-type: inline-size; min-width: 0; }
+.tops { --h: min(420px, calc((100cqw - 40px) / 2.5625)); display: flex; justify-content: center; gap: 20px; margin: 0; padding: 0; list-style: none; }
+.top { display: block; border-radius: 18px; overflow: hidden; background: #fff; color: #0f1419; text-decoration: none; box-shadow: 0 6px 22px rgba(0, 0, 0, 0.28); transition: transform 0.25s ease; }
+.top:hover, .top:focus-visible { transform: translateY(-4px); }
+.top img { display: block; height: var(--h); width: auto; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 0; }
+.top-reel img { aspect-ratio: 9 / 16; object-position: 50% 50%; }
+.top .tweet-stats { justify-content: space-between; }
+@media (min-width: 1100px) {
+  .stage .tops-wrap { grid-column: 2; grid-row: 1 / span 2; position: relative; top: 30px; left: 40px; }
+  .tops { justify-content: flex-end; }
+}
+@media (max-width: 860px) {
+  .tops { gap: 8px; --h: calc((100cqw - 16px) / 2.5625); }
+  .top { border-radius: 10px; }
+  .top .tweet-stats { height: auto; min-height: 34px; padding: 4px 6px; font-size: 9px; flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; }
+}
+@media (max-width: 860px) { .tops-wrap { margin-top: 10px; } .top .tweet-stats { align-items: center; } }
