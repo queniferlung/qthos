@@ -1206,3 +1206,6 @@ main .card h3, main .gallery.carousel-on .card h3 { font-size: 14px; }
   html.swap .x-perf { margin-top: 22px; margin-bottom: 44px; }
 }
 @media (max-width: 860px) { .x-perf { margin-top: 8px; margin-bottom: 22px; } }
+
+/* X Growth Metrics: dark brown text in the number strips */
+.tweets .tile, .tweets .tile:hover, .tweets .tile-label, .tweets .tile-sub { color: #3b2a1c; text-shadow: none; }
