@@ -1155,3 +1155,25 @@ main .card h3, main .gallery.carousel-on .card h3 { font-size: 14px; }
   .tweets-split .tweet { height: var(--th); }
   .tweets-split .tweet img { width: 100%; object-fit: contain; }
 }
+
+/* X Growth Metrics: the three number boxes are short, wide strips (label, number and period on one line) */
+.tweets .tile { flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0 10px; min-height: 0; }
+.tweets .tile-label, .tweets .tile-value, .tweets .tile-sub { margin: 0; min-height: 0; }
+@media (min-width: 861px) {
+  html.swap .x-perf { width: min(100%, 1240px); margin-bottom: 22px; }
+  .tweets .tiles { gap: 14px; }
+  .tweets .tile { padding: 12px 16px; border-radius: 14px; }
+  .tweets .tile-label { font-size: 14.5px; }
+  .tweets .tile-value { font-size: 23px; margin: 0; }
+  .tweets .tile-sub { font-size: 12.5px; }
+  /* each tweet card is the size of its own tweet (no white filler), fitted inside a third of the row */
+  .tweets-split .tweet-wrap { container-type: inline-size; }
+  .tweets-split .tweet-row { --th: min(600px, calc(100vh / var(--z, 1) - 430px)); align-items: center; }
+  .tweets-split .tweet-row > li { display: flex; justify-content: center; }
+  .tweets-split .tweet { height: auto; }
+  .tweets-split .tweet img { width: auto; height: auto; max-width: calc((100cqw - 44px) / 3); max-height: calc(var(--th) - 46px); object-fit: fill; }
+}
+@media (max-width: 860px) {
+  .tweets .tile { flex-direction: column; flex-wrap: nowrap; align-items: center; padding: 7px 4px 6px; }
+}
+.tweets .tile { align-content: center; }
