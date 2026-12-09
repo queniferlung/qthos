@@ -1116,3 +1116,27 @@ main .card h3, main .gallery.carousel-on .card h3 { font-size: 14px; }
   .tweets-split .tweet-row { --th: min(300px, 36svh, 82vw); padding-bottom: 14px; }
   .tweets-split .tweet-wrap { margin-top: 18px; }
 }
+
+/* Best Tweets: the Twitter numbers sit above the tweets, everything centred (no graph) */
+.tweets .tile { cursor: default; text-align: center; align-items: center; }
+.tweets .tile:hover { background: #ebe6da; }
+.tweets-split .tweet-row { justify-content: safe center; }
+@media (min-width: 861px) {
+  .tweets-split { display: block; margin-top: 0; }
+  html.swap .x-perf { width: min(100%, 780px); margin: 0 auto 30px; }
+  .tweets .tile { min-height: 0; padding: 16px 14px 14px; border-radius: 18px; }
+  .tweets .tile-label { font-size: 14px; margin-bottom: 0; }
+  .tweets .tile-value { font-size: 27px; margin-top: 6px; }
+  .tweets .tile-sub { font-size: 12.5px; }
+  .tweets-split .tweet-row { --th: min(500px, calc(100vh / var(--z, 1) - 500px)); }
+}
+@media (max-width: 860px) {
+  .x-perf { margin-bottom: 16px; }
+  .tweets .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .tweets .tile { padding: 9px 4px 8px; border-radius: 12px; }
+  .tweets .tile-label { font-size: 10px; white-space: nowrap; }
+  .tweets .tile-value { font-size: 15px; margin-top: 3px; }
+  .tweets .tile-sub { font-size: 9.5px; margin-top: 2px; }
+  .tweets-split .tweet-row { --th: min(440px, calc(100svh - 300px), 82vw); }
+  .tweets-split .tweet-wrap { margin-top: 0; }
+}
