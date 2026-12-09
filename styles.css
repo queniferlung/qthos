@@ -1276,3 +1276,30 @@ html.swap-at-l .third.tweets.linkedin { opacity: 1; pointer-events: auto; transi
 }
 /* Cover page: the three posts sit further left, closer to the heading */
 @media (min-width: 1100px) { .stage .tops-wrap { left: -80px; } }
+
+/* Accounts I've Run: the section under LinkedIn's, keyed "a" in swap.js. Four see-through outlined cards in a
+   row (two by two on a phone), each linking to the account. */
+html.swap .third.tweets.accounts, html.swap-at-t .third.tweets.accounts { opacity: 0; pointer-events: none; transition: opacity 0.45s ease; }
+html.swap-at-a .third.tweets.accounts { opacity: 1; pointer-events: auto; transition: opacity 0.55s ease 0.3s; }
+.accts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; width: min(100%, 1240px); margin: 70px auto 0; padding: 0; list-style: none; }
+.acct {
+  display: flex; flex-direction: column; align-items: center; text-align: center; height: 100%; box-sizing: border-box;
+  padding: 34px 18px 30px; border-radius: 18px; text-decoration: none; color: #3b2a1c;
+  background: rgba(235, 230, 218, 0.26); border: 1.5px solid rgba(241, 235, 220, 0.9);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); transition: transform 0.25s ease, background 0.2s;
+}
+.acct:hover, .acct:focus-visible { transform: translateY(-4px); background: rgba(235, 230, 218, 0.42); }
+.acct-icon { display: flex; align-items: center; justify-content: center; width: 84px; height: 84px; border-radius: 50%; background: #ebe6da; }
+.acct-icon svg { width: 40px; height: 40px; }
+.acct-name { margin-top: 20px; font-size: 21px; font-weight: 700; line-height: 1.2; text-wrap: balance; }
+.acct-handle { margin-top: 8px; font-size: 15.5px; overflow-wrap: anywhere; }
+.acct-where { margin-top: auto; padding-top: 16px; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; }
+@media (max-width: 860px) {
+  .accts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 22px; }
+  .acct { padding: 18px 8px 16px; border-radius: 14px; }
+  .acct-icon { width: 56px; height: 56px; }
+  .acct-icon svg { width: 27px; height: 27px; }
+  .acct-name { margin-top: 12px; font-size: 15px; }
+  .acct-handle { font-size: 11.5px; margin-top: 5px; }
+  .acct-where { font-size: 10px; padding-top: 10px; }
+}
