@@ -1145,3 +1145,13 @@ main .card h3, main .gallery.carousel-on .card h3 { font-size: 14px; }
 .tweets .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (min-width: 861px) { html.swap .x-perf { width: min(100%, 680px); } }
 @media (max-width: 860px) { .tweets .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } .tweets .tile-label { white-space: normal; line-height: 1.2; } }
+
+/* Best Tweets on a laptop: exactly three tweets show at a time. Each card is a third of the row, the tweet
+   picture is fitted inside it, and the arrows (or a sideways scroll) move on by three. */
+@media (min-width: 861px) {
+  .tweets-split .tweet-wrap { width: min(100%, 1240px); margin-left: auto; margin-right: auto; }
+  .tweets-split .tweet-row { justify-content: flex-start; padding-left: 0; padding-right: 0; scroll-padding: 0; scroll-snap-type: x mandatory; }
+  .tweets-split .tweet-row > li { flex: 0 0 calc((100% - 44px) / 3); min-width: 0; }
+  .tweets-split .tweet { height: var(--th); }
+  .tweets-split .tweet img { width: 100%; object-fit: contain; }
+}
