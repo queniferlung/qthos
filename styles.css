@@ -1258,3 +1258,19 @@ html.swap-at-l .third.tweets.linkedin { opacity: 1; pointer-events: auto; transi
   .stage .tops-wrap { top: 30px; }
   .tops .top-ig .tweet-stats { flex-wrap: nowrap; white-space: nowrap; padding: 0 10px; gap: 0 8px; font-size: 13.5px; }
 }
+
+/* Cover page on a laptop: reel on the left, X post top right with the LinkedIn post under it */
+@media (min-width: 1100px) {
+  .tops .top-ig { grid-column: 1; grid-row: 1 / span 2; align-self: center; }
+  .tops .top-x { grid-column: 2; grid-row: 1; align-self: auto; justify-self: start; }
+  .tops .top-li { grid-column: 2; grid-row: 2; justify-self: start; }
+  .tops .top-ig img { height: calc(450 * var(--u)); }
+  .tops .top-x img { height: calc(330 * var(--u)); }
+  .tops .top-li img { height: calc(250 * var(--u)); aspect-ratio: 330 / 250; }
+}
+/* the LinkedIn card overlaps the bottom corner of the X card a little */
+@media (min-width: 1100px) {
+  .tops { column-gap: calc(64 * var(--u)); }
+  .tops .top-x { margin-left: calc(-36 * var(--u)); }
+  .tops .top-li { margin-top: calc(-36 * var(--u)); position: relative; z-index: 1; } /* small enough that the X card's numbers stay readable */
+}
