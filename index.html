@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261208170000">
+  <link rel="stylesheet" href="styles.css?v=20261208173000">
 </head>
 <body>
 
@@ -31,6 +31,7 @@
 
   <section class="third tweets" data-swap="t">
     <h2 class="section-title"><span>Best Tweets</span></h2>
+    <div class="tweets-split">
     <div class="tweet-wrap">
       <button class="tweet-nav tweet-prev" type="button" aria-label="Previous tweets"></button>
       <ul class="tweet-row" id="tweet-row">
@@ -54,6 +55,14 @@
         <li><a class="tweet" href="https://x.com/queniferlungg/status/2099206359313228207" target="_blank" rel="noopener"><img src="img/tweet-2099206359313228207.webp?v=2" alt="Tweet: $9.99 for this beauty at SFO" loading="lazy" width="900" height="1083"><p class="tweet-stats"><span><b>22.1K</b> impressions</span><span><b>381</b> likes</span></p></a></li>
       </ul>
       <button class="tweet-nav tweet-next" type="button" aria-label="More tweets"></button>
+    </div>
+    <div class="perf x-perf" aria-label="Twitter performance">
+      <div class="tiles" id="x-tiles" role="tablist" aria-label="Choose a Twitter stat"></div>
+      <div class="chart" id="x-chart" role="tabpanel">
+        <svg id="x-chart-svg" role="img"></svg>
+        <div class="tip" id="x-tip" hidden></div>
+      </div>
+    </div>
     </div>
   </section>
 
@@ -205,9 +214,10 @@
     </div>
   </section>
 
-  <script src="swap.js?v=20261208170000" defer></script>
-  <script src="carousel.js?v=20261208170000" defer></script>
-  <script src="dash.js?v=20261208170000" defer></script>
+  <script src="swap.js?v=20261208173000" defer></script>
+  <script src="carousel.js?v=20261208173000" defer></script>
+  <script src="dash.js?v=20261208173000" defer></script>
+  <script src="xdash.js?v=20261208173000" defer></script>
   <script>
     // The clip's last half-second is black, so restart it just before that.
     (function () {

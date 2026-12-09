@@ -49,9 +49,9 @@ a { color: inherit; }
   text-shadow: 0 0 2px rgba(0, 0, 0, 0.85), 0 1px 4px rgba(0, 0, 0, 0.7);
 }
 .stage .dash-range { font-weight: 500; }
-main .tile { background: #ebe6da; }
-main .tile:hover { background: #f3efe6; }
-main .chart { background: #ebe6da; border-color: transparent; }
+main .tile, .tweets .tile { background: #ebe6da; }
+main .tile:hover, .tweets .tile:hover { background: #f3efe6; }
+main .chart, .tweets .chart { background: #ebe6da; border-color: transparent; }
 
 /* Hero: dashboard */
 .hero {
@@ -131,7 +131,7 @@ h1 {
   border: 1px solid #e3d6bc;
   border-radius: 20px;
 }
-#chart-svg { display: block; width: 100%; height: auto; overflow: visible; touch-action: pan-y; }
+#chart-svg, #x-chart-svg { display: block; width: 100%; height: auto; overflow: visible; touch-action: pan-y; }
 .grid { stroke: #d3cdbf; stroke-width: 1; }
 .axis-text {
   fill: var(--ink-soft);
@@ -558,14 +558,14 @@ html.swap-at-1 main, html.swap-at-2 .third:not(.fourth), html.swap-at-3 .fourth 
 .third .section-title { text-wrap: balance; }
 
 /* Headline numbers in bold */
-main .tile-value { font-weight: 800; }
+main .tile-value, .tweets .tile-value { font-weight: 800; }
 
 /* Laptop: stat tiles taller (less of a strip) with bigger text */
 @media (min-width: 1100px) {
-  main .tile { display: flex; flex-direction: column; min-height: 172px; padding: 22px 20px 20px; border-radius: 22px; }
-  main .tile-label { font-size: 16.5px; margin-bottom: auto; }
-  main .tile-value { font-size: 33px; margin-top: 14px; }
-  main .tile-sub { font-size: 14.5px; min-height: 1.3em; }
+  main .tile, .tweets .tile { display: flex; flex-direction: column; min-height: 172px; padding: 22px 20px 20px; border-radius: 22px; }
+  main .tile-label, .tweets .tile-label { font-size: 16.5px; margin-bottom: auto; }
+  main .tile-value, .tweets .tile-value { font-size: 33px; margin-top: 14px; }
+  main .tile-sub, .tweets .tile-sub { font-size: 14.5px; min-height: 1.3em; }
 }
 
 /* Section 3: the workflow, step by step from the left */
@@ -650,12 +650,12 @@ html.swap main .section-title { margin-bottom: 40px; }
 @media (min-width: 861px) {
   .perf { container-type: inline-size; }
   html.swap .perf { width: min(100%, 940px, calc((100vh / var(--z) - 290px) / 0.74)); }
-  main .tiles { gap: 1.3cqw; }
-  main .tile { display: flex; flex-direction: column; min-width: 0; min-height: 18.3cqw; padding: 2.3cqw 2.1cqw 2.1cqw; border-radius: 2.3cqw; border-width: max(2px, 0.32cqw); }
-  main .tile-label { font-size: max(8px, 1.75cqw); margin-bottom: auto; }
-  main .tile-value { font-size: 3.5cqw; margin-top: 1.5cqw; white-space: nowrap; }
-  main .tile-sub { font-size: max(7px, 1.55cqw); min-height: 1.3em; }
-  main .chart { margin-top: 2.1cqw; padding: 2.5cqw 2.1cqw 1.5cqw 1.3cqw; border-radius: 2.3cqw; }
+  main .tiles, .tweets .tiles { gap: 1.3cqw; }
+  main .tile, .tweets .tile { display: flex; flex-direction: column; min-width: 0; min-height: 18.3cqw; padding: 2.3cqw 2.1cqw 2.1cqw; border-radius: 2.3cqw; border-width: max(2px, 0.32cqw); }
+  main .tile-label, .tweets .tile-label { font-size: max(8px, 1.75cqw); margin-bottom: auto; }
+  main .tile-value, .tweets .tile-value { font-size: 3.5cqw; margin-top: 1.5cqw; white-space: nowrap; }
+  main .tile-sub, .tweets .tile-sub { font-size: max(7px, 1.55cqw); min-height: 1.3em; }
+  main .chart, .tweets .chart { margin-top: 2.1cqw; padding: 2.5cqw 2.1cqw 1.5cqw 1.3cqw; border-radius: 2.3cqw; }
 }
 
 /* Section 3: once every step is in, the row rises and a curved arrow loops back under it from Post to Scripting,
@@ -1100,4 +1100,19 @@ main .card h3, main .gallery.carousel-on .card h3 { font-size: 14px; }
 }
 @media (max-width: 860px) {
   main .gallery.carousel-on { --cw: clamp(90px, 27vw, 130px); }
+}
+
+/* Best Tweets: the tweets on the left, the Twitter stats and graph on the right (same tiles and graph as Instagram's) */
+@media (min-width: 861px) {
+  .third.tweets { width: min(1500px, calc(100% - 48px)); }
+  .tweets-split { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); column-gap: 48px; align-items: center; margin-top: 70px; }
+  .tweets-split .tweet-wrap { margin-top: 0; min-width: 0; }
+  .tweets-split .tweet-row { --th: min(540px, calc(100vh / var(--z, 1) - 400px)); }
+  .tweets-split .tweet-wrap { --nav-h: calc(min(540px, calc(100vh / var(--z, 1) - 400px)) / 2); }
+  .tweets-split .tweet-prev { left: -18px; }
+  .tweets-split .tweet-next { right: -18px; }
+}
+@media (max-width: 860px) {
+  .tweets-split .tweet-row { --th: min(300px, 36svh, 82vw); padding-bottom: 14px; }
+  .tweets-split .tweet-wrap { margin-top: 18px; }
 }
