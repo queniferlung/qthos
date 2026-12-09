@@ -1303,3 +1303,27 @@ html.swap-at-a .third.tweets.accounts { opacity: 1; pointer-events: auto; transi
   .acct-handle { font-size: 11.5px; margin-top: 5px; }
   .acct-where { font-size: 10px; padding-top: 10px; }
 }
+
+/* Accounts section in two halves: "Accounts I've Run" (four) and under it "Accounts I've Advised" (two).
+   The cards are compact strips (icon on the left, text on the right) so both halves fit on one screen. */
+.acct { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 16px; align-items: center; align-content: center; text-align: left; padding: 18px 18px; }
+.acct-icon { grid-row: 1 / span 3; width: 60px; height: 60px; }
+.acct-icon svg { width: 29px; height: 29px; }
+.acct-name { margin-top: 0; font-size: 18px; text-wrap: wrap; }
+.acct-handle { margin-top: 4px; font-size: 14px; }
+.acct-where { margin-top: 6px; padding-top: 0; font-size: 11.5px; }
+.accts { margin-top: 40px; }
+html.swap .accounts .section-title { margin-bottom: 0; }
+html.swap .accounts .accts-second { margin-top: 64px; }
+.accts-two { grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(100%, 609px); }
+@media (max-width: 860px) {
+  .acct { column-gap: 9px; padding: 11px 9px; }
+  .acct-icon { width: 38px; height: 38px; }
+  .acct-icon svg { width: 19px; height: 19px; }
+  .acct-name { font-size: 13px; }
+  .acct-handle { font-size: 10.5px; margin-top: 3px; }
+  .acct-where { font-size: 9px; margin-top: 4px; }
+  .accts { margin-top: 18px; }
+  html.swap .accounts .accts-second { margin-top: 30px; }
+  .accts-two { width: 100%; }
+}
