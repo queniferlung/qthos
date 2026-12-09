@@ -1177,3 +1177,19 @@ main .card h3, main .gallery.carousel-on .card h3 { font-size: 14px; }
   .tweets .tile { flex-direction: column; flex-wrap: nowrap; align-items: center; padding: 7px 4px 6px; }
 }
 .tweets .tile { align-content: center; }
+
+/* X Growth Metrics on a laptop, tidied: three equal columns. Each number strip sits over a tweet card of the
+   same width, and every card is the same size (a taller tweet is trimmed at the bottom; the card links to it). */
+@media (min-width: 861px) {
+  .third.tweets { --xw: min(100%, 1380px, calc((100vh / var(--z, 1) - 470px) * 3.4 + 44px)); }
+  html.swap .x-perf, .tweets-split .tweet-wrap { width: var(--xw); margin-left: auto; margin-right: auto; }
+  html.swap .x-perf { margin-bottom: 12px; }
+  .tweets .tiles { gap: 22px; }
+  .tweets-split .tweet-row { align-items: flex-start; gap: 22px; padding: 10px 0 24px; }
+  .tweets-split .tweet-row > li { display: block; flex: 0 0 calc((100% - 44px) / 3); }
+  .tweets-split .tweet { height: auto; }
+  .tweets-split .tweet img { width: 100%; max-width: none; max-height: none; height: auto; aspect-ratio: 900 / 794; object-fit: cover; object-position: 50% 0; }
+  .tweets-split .tweet-nav { top: calc(50% - 29px); }
+  .tweets-split .tweet-prev { left: -60px; }
+  .tweets-split .tweet-next { right: -60px; }
+}
