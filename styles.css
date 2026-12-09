@@ -1213,3 +1213,8 @@ main .card h3, main .gallery.carousel-on .card h3 { font-size: 14px; }
 /* LinkedIn Growth Metrics: the section under Instagram's, laid out like the X one. It is keyed "l" in swap.js. */
 html.swap .third.tweets.linkedin, html.swap-at-t .third.tweets.linkedin { opacity: 0; pointer-events: none; transition: opacity 0.45s ease; }
 html.swap-at-l .third.tweets.linkedin { opacity: 1; pointer-events: auto; transition: opacity 0.55s ease 0.3s; }
+
+/* LinkedIn: two number strips, each the width of a card, centred */
+.linkedin .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 861px) { .linkedin .tiles { width: calc((100% - 44px) / 3 * 2 + 22px); margin: 0 auto; } }
+@media (max-width: 860px) { .linkedin .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
