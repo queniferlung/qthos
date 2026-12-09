@@ -1209,3 +1209,7 @@ main .card h3, main .gallery.carousel-on .card h3 { font-size: 14px; }
 
 /* X Growth Metrics: dark brown text in the number strips */
 .tweets .tile, .tweets .tile:hover, .tweets .tile-label, .tweets .tile-sub { color: #3b2a1c; text-shadow: none; }
+
+/* LinkedIn Growth Metrics: the section under Instagram's, laid out like the X one. It is keyed "l" in swap.js. */
+html.swap .third.tweets.linkedin, html.swap-at-t .third.tweets.linkedin { opacity: 0; pointer-events: none; transition: opacity 0.45s ease; }
+html.swap-at-l .third.tweets.linkedin { opacity: 1; pointer-events: auto; transition: opacity 0.55s ease 0.3s; }

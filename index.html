@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261208213000">
+  <link rel="stylesheet" href="styles.css?v=20261208220000">
 </head>
 <body>
 
@@ -140,6 +140,30 @@
     </div>
   </main>
 
+  <section class="third tweets linkedin" data-swap="l">
+    <h2 class="section-title"><span>LinkedIn Growth Metrics</span></h2>
+    <div class="tweets-split">
+    <div class="perf x-perf" aria-label="LinkedIn performance">
+      <div class="tiles">
+        <div class="tile"><span class="tile-label">Impressions</span><span class="tile-value">25,488</span><span class="tile-sub">top 5 posts</span></div>
+        <div class="tile"><span class="tile-label">Reactions</span><span class="tile-value">184</span><span class="tile-sub">top 5 posts</span></div>
+        <div class="tile"><span class="tile-label">Comments</span><span class="tile-value">21</span><span class="tile-sub">top 5 posts</span></div>
+      </div>
+    </div>
+    <div class="tweet-wrap">
+      <button class="tweet-nav tweet-prev" type="button" aria-label="Previous posts"></button>
+      <ul class="tweet-row">
+        <li><a class="tweet" href="https://www.linkedin.com/feed/update/urn:li:activity:7481136495396024320/" target="_blank" rel="noopener"><img src="img/li-7481136495396024320.webp?v=1" alt="LinkedIn post: I declined to go to Ivey. Twice." loading="lazy" width="900" height="1433"><p class="tweet-stats"><span><b>17.5K</b> impressions</span><span><b>76</b> reactions</span></p></a></li>
+        <li><a class="tweet" href="https://www.linkedin.com/feed/update/urn:li:activity:7495200117637963777/" target="_blank" rel="noopener"><img src="img/li-7495200117637963777.webp?v=1" alt="LinkedIn post: I woke up to 1M views on Instagram" loading="lazy" width="900" height="1259"><p class="tweet-stats"><span><b>3K</b> impressions</span><span><b>35</b> reactions</span></p></a></li>
+        <li><a class="tweet" href="https://www.linkedin.com/feed/update/urn:li:activity:7501274140927242240/" target="_blank" rel="noopener"><img src="img/li-7501274140927242240.webp?v=1" alt="LinkedIn post: If I had to retake Business 2257" loading="lazy" width="900" height="1154"><p class="tweet-stats"><span><b>2.1K</b> impressions</span><span><b>15</b> reactions</span></p></a></li>
+        <li><a class="tweet" href="https://www.linkedin.com/feed/update/urn:li:activity:7510759827342729216/" target="_blank" rel="noopener"><img src="img/li-7510759827342729216.webp?v=1" alt="LinkedIn post: Mercor 2nd place" loading="lazy" width="900" height="1127"><p class="tweet-stats"><span><b>1.5K</b> impressions</span><span><b>49</b> reactions</span></p></a></li>
+        <li><a class="tweet" href="https://www.linkedin.com/feed/update/urn:li:activity:7533643737361645570/" target="_blank" rel="noopener"><img src="img/li-7533643737361645570.webp?v=1" alt="LinkedIn post: I just hit 10k followers on Instagram" loading="lazy" width="900" height="932"><p class="tweet-stats"><span><b>1.5K</b> impressions</span><span><b>29</b> reactions</span></p></a></li>
+      </ul>
+      <button class="tweet-nav tweet-next" type="button" aria-label="More posts"></button>
+    </div>
+    </div>
+  </section>
+
   <section class="third">
     <h2 class="section-title"><span>Automating Content Workflows</span></h2>
     <div class="flow">
@@ -210,10 +234,10 @@
     </div>
   </section>
 
-  <script src="swap.js?v=20261208213000" defer></script>
-  <script src="carousel.js?v=20261208213000" defer></script>
-  <script src="dash.js?v=20261208213000" defer></script>
-  <script src="xdash.js?v=20261208213000" defer></script>
+  <script src="swap.js?v=20261208220000" defer></script>
+  <script src="carousel.js?v=20261208220000" defer></script>
+  <script src="dash.js?v=20261208220000" defer></script>
+  <script src="xdash.js?v=20261208220000" defer></script>
   <script>
     // The clip's last half-second is black, so restart it just before that.
     (function () {
@@ -271,13 +295,14 @@
     })();
   </script>
   <script>
-    // Best Tweets: the arrows move the row sideways by most of its width
+    // Tweets and LinkedIn posts: the arrows move the row sideways by three cards
     (function () {
-      var row = document.getElementById("tweet-row");
-      if (!row) return;
-      function by(dir) { row.scrollBy({ left: dir * (row.clientWidth + 22), behavior: "smooth" }); }
-      document.querySelector(".tweet-prev").addEventListener("click", function () { by(-1); });
-      document.querySelector(".tweet-next").addEventListener("click", function () { by(1); });
+      Array.prototype.forEach.call(document.querySelectorAll(".tweet-wrap"), function (wrap) {
+        var row = wrap.querySelector(".tweet-row");
+        function by(dir) { row.scrollBy({ left: dir * (row.clientWidth + 22), behavior: "smooth" }); }
+        wrap.querySelector(".tweet-prev").addEventListener("click", function () { by(-1); });
+        wrap.querySelector(".tweet-next").addEventListener("click", function () { by(1); });
+      });
     })();
   </script>
 </body>
