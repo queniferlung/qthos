@@ -74,11 +74,18 @@
     // The line is the running total; hovering shows that day's own views.
     const lifetime = estimated
       .concat(views.map(([d, v]) => ({ label: day(d), t: tday(d), value: (running += v), tipValue: v })));
+    // Newest totals typed in by hand (data.latest): the lifetime and follower lines end on that day
+    const L = data.latest;
+    if (L && tday(L.date) > lifetime[lifetime.length - 1].t) {
+      lifetime.push({ label: day(L.date), t: tday(L.date), value: L.lifetimeViews, extra: "lifetime views" });
+    }
+    const follows = L && tday(L.date) > tday(followers[followers.length - 1][0])
+      ? followers.concat([[L.date, L.followers]]) : followers;
 
     const sum = (rows) => rows.reduce((t, r) => t + r[1], 0);
     const last30 = sum(views.slice(-30));
-    const firstF = followers[0][1];
-    const lastF = followers[followers.length - 1][1];
+    const firstF = follows[0][1];
+    const lastF = follows[follows.length - 1][1];
     const gained = lastF - firstF;
     const months = data.monthly.map((m) => ({ name: MONTHS[Number(m.month.slice(5)) - 1], views: m.views }));
     const monthlyAvg = months.reduce((t, m) => t + m.views, 0) / months.length;
@@ -89,7 +96,7 @@
     return [
       {
         label: "Lifetime views",
-        value: data.lifetimeLabel || full(running),
+        value: L ? full(L.lifetimeViews) : data.lifetimeLabel || full(running),
         sub: "since " + since,
         unit: "daily views",
         points: lifetime,
@@ -99,14 +106,14 @@
         value: (gained >= 0 ? "+" : "−") + full(Math.abs(gained)),
         sub: "since " + since,
         unit: "followers",
-        points: followers.map(([d, v]) => ({ label: day(d), t: tday(d), value: v })),
+        points: follows.map(([d, v]) => ({ label: day(d), t: tday(d), value: v })),
       },
       {
-        label: "30 days views",
-        value: full(last30),
+        label: L && L.last28Views ? "28 days views" : "30 days views",
+        value: full(L && L.last28Views ? L.last28Views : last30),
         sub: "",
         unit: "views that day",
-        points: views.slice(-30).map(([d, v]) => ({ label: day(d), t: tday(d), value: v })),
+        points: views.slice(L && L.last28Views ? -28 : -30).map(([d, v]) => ({ label: day(d), t: tday(d), value: v })),
       },
       {
         label: "Monthly average views",

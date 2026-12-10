@@ -69,13 +69,14 @@ def main(views_path, followers_path, content_path=None):
     if not views or not followers:
         sys.exit("No rows found: check the two input files.")
 
-    monthly, content, lifetime, lifetime_label = [], [], None, None
+    monthly, content, lifetime, lifetime_label, latest = [], [], None, None, None
     if os.path.exists(OUT):
         previous = json.load(open(OUT, encoding="utf-8"))
         monthly = previous.get("monthly", [])
         lifetime = previous.get("lifetimeViews")
         lifetime_label = previous.get("lifetimeLabel")
         content = previous.get("content", [])
+        latest = previous.get("latest")
 
     if content_path:
         days = content_views(content_path)
@@ -111,6 +112,11 @@ def main(views_path, followers_path, content_path=None):
         data["lifetimeViews"] = lifetime
         if lifetime_label:
             data["lifetimeLabel"] = lifetime_label  # how the tile writes it, e.g. "4.55M"
+    if latest and latest.get("date", "") > data["updated"]:
+        # Newest totals typed in by hand (lifetime views, followers, last 28 days), newer than the
+        # daily tables. The pages show them in the tiles and end the lines on that day.
+        data["latest"] = latest
+        data["updated"] = latest["date"]
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(data, f, separators=(",", ":"))
         f.write("\n")
