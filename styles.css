@@ -1327,3 +1327,28 @@ html.swap .accounts .accts-second { margin-top: 64px; }
   html.swap .accounts .accts-second { margin-top: 30px; }
   .accts-two { width: 100%; }
 }
+
+/* X and LinkedIn Growth Metrics share one section (keyed "t" in swap.js): X on the left, LinkedIn on the right.
+   Each column has its own heading, number strips and a row of posts that scrolls sideways. */
+.social-col { min-width: 0; }
+@media (min-width: 861px) {
+  .third.tweets.social-sec { width: min(1560px, calc(100% - 48px)); }
+  .social { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 64px; align-items: start; }
+  .social .section-title { font-size: 52px; }
+  html.swap .social .x-perf, .social .x-perf { width: 100%; margin: 26px 0 0; }
+  .social .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .social .linkedin .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; margin: 0; }
+  .social .tweet-wrap { margin-top: 34px; --nav-h: calc(min(470px, calc(100vh / var(--z, 1) - 520px)) / 2); }
+  .social .tweet-row { --th: min(470px, calc(100vh / var(--z, 1) - 520px)); gap: 18px; }
+  .social .tweet-prev { left: -20px; }
+  .social .tweet-next { right: -20px; }
+}
+@media (max-width: 860px) {
+  .social-col + .social-col { margin-top: 22px; }
+  .social .section-title { font-size: 26px; margin-bottom: 6px; }
+  .social .x-perf { margin: 4px 0 8px; }
+  .social .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .social .linkedin .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .social .tweet-wrap { margin-top: 6px; }
+  .social .tweet-row { --th: min(230px, calc((100svh - 330px) / 2)); padding-bottom: 10px; }
+}
