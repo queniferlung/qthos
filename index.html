@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261215195935">
+  <link rel="stylesheet" href="styles.css?v=20261215200326">
 </head>
 <body>
 
@@ -106,7 +106,7 @@
   <section class="third tweets social-sec" data-swap="t">
     <div class="social">
     <div class="social-col">
-      <h2 class="section-title"><span>X Growth Metrics</span></h2>
+      <h2 class="section-title"><span>X</span></h2>
       <div class="perf x-perf" aria-label="Twitter performance">
         <div class="tiles" id="x-tiles"></div>
       </div>
@@ -136,11 +136,10 @@
       </div>
     </div>
     <div class="social-col linkedin">
-      <h2 class="section-title"><span>LinkedIn Growth Metrics</span></h2>
+      <h2 class="section-title"><span>LinkedIn</span></h2>
       <div class="perf x-perf" aria-label="LinkedIn performance">
         <div class="tiles">
           <div class="tile"><span class="tile-label">Impressions</span><span class="tile-value">25,488</span><span class="tile-sub">top 5 posts</span></div>
-          <div class="tile"><span class="tile-label">Followers</span><span class="tile-value">1,635</span></div>
         </div>
       </div>
       <div class="tweet-wrap">
@@ -246,7 +245,7 @@
   <script src="swap.js?v=20261209010000" defer></script>
   <script src="carousel.js?v=20261209010000" defer></script>
   <script src="dash.js?v=20261210134954" defer></script>
-  <script src="xdash.js?v=20261210134954" defer></script>
+  <script src="xdash.js?v=20261215200326" defer></script>
   <script src="countup.js?v=20261210132300" defer></script>
   <script>
     // The clip's last half-second is black, so restart it just before that.
@@ -305,11 +304,15 @@
     })();
   </script>
   <script>
-    // Tweets and LinkedIn posts: the arrows move the row sideways by three cards
+    // Tweets and LinkedIn posts: the arrows move the row sideways
     (function () {
       Array.prototype.forEach.call(document.querySelectorAll(".tweet-wrap"), function (wrap) {
         var row = wrap.querySelector(".tweet-row");
-        function by(dir) { row.scrollBy({ left: dir * (row.clientWidth + 22), behavior: "smooth" }); }
+        // one post at a time (the X and LinkedIn rows show one and a half)
+        function by(dir) {
+          var li = row.firstElementChild, gap = parseFloat(getComputedStyle(row).columnGap) || 0;
+          row.scrollBy({ left: dir * (li ? li.offsetWidth + gap : row.clientWidth), behavior: "smooth" });
+        }
         wrap.querySelector(".tweet-prev").addEventListener("click", function () { by(-1); });
         wrap.querySelector(".tweet-next").addEventListener("click", function () { by(1); });
       });

@@ -1352,3 +1352,15 @@ html.swap .accounts .accts-second { margin-top: 64px; }
   .social .tweet-wrap { margin-top: 6px; }
   .social .tweet-row { --th: min(230px, calc((100svh - 330px) / 2)); padding-bottom: 10px; }
 }
+
+/* X and LinkedIn: X has two number boxes, LinkedIn one; each row shows one and a half posts, cropped from the top */
+.social .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.social .linkedin .tiles { grid-template-columns: minmax(0, 1fr); }
+.social .tweet-row { justify-content: flex-start; }
+.social .tweet-row > li { flex: 0 0 calc((100% - 18px) / 1.5); min-width: 0; }
+.social .tweet { width: 100%; }
+.social .tweet img { width: 100%; height: calc(var(--th) - 46px); object-fit: cover; object-position: 50% 0; }
+@media (max-width: 860px) {
+  .social .tweet-row > li { flex-basis: calc((100% - 12px) / 1.5); }
+  .social .tweet img { height: calc(var(--th) - 40px); }
+}
