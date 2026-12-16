@@ -18,7 +18,7 @@
   const avg = fullMonths.reduce((t, m) => t + m.impressions, 0) / fullMonths.length;
   [
     ["Impressions", short(total("impressions")), "since Aug"],
-    ["Average monthly impressions", full(avg), "Aug to Nov"],
+    ["Average monthly impressions", full(avg), ""],
   ].forEach(([label, value, sub]) => {
     const d = document.createElement("div");
     d.className = "tile";
