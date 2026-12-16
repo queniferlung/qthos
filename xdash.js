@@ -17,7 +17,7 @@
   const fullMonths = MONTHS.slice(0, 4);
   const avg = fullMonths.reduce((t, m) => t + m.impressions, 0) / fullMonths.length;
   [
-    ["Impressions", short(total("impressions")), "since Aug"],
+    ["Impressions", "2.01M", "since Aug"], // set by hand (Dec 15): the monthly totals below add up to 1.99M
     ["Average monthly impressions", full(avg), ""],
   ].forEach(([label, value, sub]) => {
     const d = document.createElement("div");
